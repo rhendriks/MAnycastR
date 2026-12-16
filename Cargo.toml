@@ -10,33 +10,33 @@ keywords = ["anycast", "measurement", "traceroute", "networking", "dns"]
 rust-version = "1.96"
 
 [dependencies]
-byteorder = "1.5.0"# convert between byte arrays and integers
-chrono = "0.4.45"# get current time
-clap = "4.6.7"# parse command line arguments
+byteorder = "1.5.1"# convert between byte arrays and integers
+chrono = "0.4.46"# get current time
+clap = "4.6.10"# parse command line arguments
 csv = "1.4.0" # write to CSV
 futures-core = "0.3.34" # async runtime
 prettytable-rs = "0.10.0" # print worker-list
-prost = "0.14.4" # define gRPC messages
-tokio = { version = "1.53.1", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] } # async runtime
-tonic = { version = "0.14.6", features = ["tls-ring", "tls-native-roots", "zstd"] } # gRPC (inter-component communication)
-rand = "0.10.3" # generate random numbers
+prost = "0.14.6" # define gRPC messages
+tokio = { version = "1.53.2", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] } # async runtime
+tonic = { version = "0.14.11", features = ["tls-ring", "tls-native-roots", "zstd"] } # gRPC (inter-component communication)
+rand = "0.10.5" # generate random numbers
 gethostname = "1.1.0" # get hostname
-socket2 = { version = "0.6.5", features = ["all"] }
-libc = "0.2.186"
-local-ip-address = "0.6.13" # get local unicast address
+socket2 = { version = "0.6.7", features = ["all"] }
+libc = "0.2.191"
+local-ip-address = "0.6.15" # get local unicast address
 indicatif = "0.18.6" # progress bar
 ratelimit_meter = "5.0.0" # rate limit
-flate2 = "1.1.10" # compression
+flate2 = "1.1.11" # compression
 bimap = "0.6.3"
-tonic-prost = "0.14.6"
+tonic-prost = "0.14.11"
 parquet = { version = "60.0.0", default-features = false, features = ["zstd"] }
-serde_json = "1.0.151"
-log = "0.4.34"
+serde_json = "1.0.157"
+log = "0.4.35"
 pretty_env_logger = "0.5.0"
 x509-parser = "0.18.1"
 bzip2 = "0.6.1" # read .bz2 hitlists (ISI format)
 [build-dependencies]
-tonic-prost-build = "0.14.6"
+tonic-prost-build = "0.14.11"
 
 [profile.release]
 opt-level = 3         # maximize for performance
