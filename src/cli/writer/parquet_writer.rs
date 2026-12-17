@@ -48,9 +48,10 @@ pub fn write_results_parquet(mut rx: UnboundedReceiver<ReplyBatch>, config: Writ
             ))
             .set_key_value_metadata(Some(key_value_metadata)) // Use the clean metadata
             .set_max_row_group_row_count(Some(MAX_ROW_GROUP_ROW_COUNT))
-            // Integer RTTs compress better as deltas
+            // Rows are sorted by addr, so neighbouring RTTs are unrelated and deltas don't help;
+            // splitting bytes lets ZSTD do better (~11% smaller). Needs DuckDB >= 2.0 to read.
             .set_column_dictionary_enabled(ColumnPath::from("rtt"), false)
-            .set_column_encoding(ColumnPath::from("rtt"), Encoding::DELTA_BINARY_PACKED)
+            .set_column_encoding(ColumnPath::from("rtt"), Encoding::BYTE_STREAM_SPLIT)
             .build(),
     );
 

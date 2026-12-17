@@ -58,7 +58,7 @@ SELECT * FROM read_csv('results.csv.gz', comment='#');
 
 Parquet with Zstd (level 9) compression;
 rows are sorted by `addr` within each row group (1M rows) for better compression and predicate pushdown.
-`rtt` is rounded to 0.1 ms and stored as `DECIMAL(9,1)` (an `INT32` with `DELTA_BINARY_PACKED` encoding).
+`rtt` is rounded to 0.1 ms and stored as `DECIMAL(9,1)` (an `INT32` with `BYTE_STREAM_SPLIT` encoding).
 Readers decode it as milliseconds; pandas yields Python `Decimal` objects, so use `df["rtt"].astype(float)` for arithmetic.
 
 The `addr` and `trace_dst` columns store IP addresses as 16-byte fixed-length binary in IPv4-mapped-IPv6 format ([RFC 4291 §2.5.5.2](https://www.rfc-editor.org/rfc/rfc4291#section-2.5.5.2)):
