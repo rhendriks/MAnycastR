@@ -17,7 +17,7 @@ csv = "1.4.0" # write to CSV
 futures-core = "0.3.34" # async runtime
 prettytable-rs = "0.10.0" # print worker-list
 prost = "0.14.6" # define gRPC messages
-tokio = { version = "1.53.2", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] } # async runtime
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "sync", "time", "signal"] } # async runtime
 tonic = { version = "0.14.11", features = ["tls-ring", "tls-native-roots", "zstd"] } # gRPC (inter-component communication)
 rand = "0.10.5" # generate random numbers
 gethostname = "1.1.0" # get hostname
@@ -32,7 +32,7 @@ tonic-prost = "0.14.11"
 parquet = { version = "60.2.0", default-features = false, features = ["zstd"] }
 serde_json = "1.0.157"
 log = "0.4.35"
-pretty_env_logger = "0.5.0"
+pretty_env_logger = "0.6.0"
 x509-parser = "0.18.1"
 bzip2 = "0.6.1" # read .bz2 hitlists (ISI format)
 [build-dependencies]
