@@ -2,10 +2,10 @@
 
 All notable changes to MAnycastR are documented in this file.
 
-## [Unreleased]
+## [2.4.1] - 2026-12-17
 
 ### Changed
-- **Parquet `rtt` uses `BYTE_STREAM_SPLIT` encoding** - files shrink by ~11%.
+- **Parquet `rtt` uses `BYTE_STREAM_SPLIT` encoding** - RTT column size shrinks by ~11%.
 
 ## [2.4.0] - 2026-09-30
 Smaller Parquet output.
